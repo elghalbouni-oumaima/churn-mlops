@@ -1,4 +1,4 @@
 [core]
     remote = localstorage
 ['remote "localstorage"']
-    url = ../../dvc-storage
+    url = /mnt/c/Users/elgha/Downloads/cloud/tp3/dvc-storage
