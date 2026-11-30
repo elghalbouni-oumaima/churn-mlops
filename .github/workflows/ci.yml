@@ -15,9 +15,7 @@ jobs:
       run: |
         pip install pandas scikit-learn mlflow joblib pytest fastapi uvicorn httpx pandera dvc
     - name: Générer les données brutes
-      run: python src/generate_data.py --n 7000 --seed 42 --out data/raw/clients.csv
-    - name: Nettoyer les données
-      run: python src/prepare.py data/raw/clients.csv data/processed/clients_clean.csv    
+      run: python src/generate_data.py --n 7000 --seed 42 --out data/raw/clients.csv    
     - name: Nettoyage et Entraînement
       run: |
         python src/train.py
