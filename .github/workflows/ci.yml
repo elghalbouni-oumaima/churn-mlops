@@ -1,0 +1,44 @@
+name: CI Pipeline
+
+on: [push, pull_request]
+
+jobs:
+  modele-api:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.12'
+    - name: Install dependencies
+      run: |
+        pip install pandas scikit-learn mlflow joblib pytest fastapi uvicorn httpx pandera dvc
+    - name: DVC pull (données)
+      run: dvc pull
+    - name: Nettoyage et Entraînement
+      run: |
+        python src/train.py
+        python src/promote.py
+    - name: Tests API
+      run: pytest tests/
+    - name: Build Docker
+      run: docker build -t churn-api:1.0 .
+
+  dags-airflow:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.12'
+    - name: Install dependencies
+      run: pip install apache-airflow pandera fastapi mlflow
+    - name: Vérifier les DAGs
+      run: |
+        # On indique à Airflow où trouver les DAGs
+        export AIRFLOW_HOME=$PWD/airflow
+        export AIRFLOW_CORE_DAGS_FOLDER=$PWD/airflow/dags
+        airflow db init
+        airflow dags list # Cette commande échoue si un DAG a une erreur de syntaxe
