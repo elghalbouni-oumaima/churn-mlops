@@ -40,7 +40,7 @@ jobs:
         # On indique à Airflow où trouver les DAGs
         export AIRFLOW_HOME=$PWD/airflow
         export AIRFLOW_CORE_DAGS_FOLDER=$PWD/airflow/dags
-        airflow db init
+        airflow db migrate
         airflow dags list # Cette commande échoue si un DAG a une erreur de syntaxe
     - name: Log in to GitHub Container Registry
       uses: docker/login-action@v2
