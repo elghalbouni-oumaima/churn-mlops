@@ -20,7 +20,7 @@ def test_predict_valid():
         "nb_appels_service_client": 5
     }
     response = client.post("/predict", json=payload)
-    assert response.status_code == 200
+    assert response.status_code == 999
     data = response.json()
     assert 0 <= data["churn_probability"] <= 1
     assert data["churn_class"] in [0, 1]
